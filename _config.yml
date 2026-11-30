@@ -69,6 +69,7 @@ exclude:
   - "*.sublime-workspace"
   - .asset-cache
   - .bundle
+  - vendor
   - .jekyll-assets-cache
   - .sass-cache
   - .github

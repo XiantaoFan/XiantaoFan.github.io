@@ -37,6 +37,58 @@ A GPU-native differentiable platform for turbulence and FSI. **Diff-FlowFSI** is
 
 </div>
 
+{% assign js = '/images/research_agenda/jax_structure/' | relative_url %}
+<details style="max-width:760px; margin: 0.5em auto 1.5em auto; border: 1px solid #ddd; border-radius: 6px; padding: 0.5em 1em;">
+<summary style="cursor: pointer; font-weight: 600;">🚧 Under development: <b>JAX-Structure</b> (differentiable beam and shell dynamics for slender and thin-walled structures)</summary>
+
+<p style="margin-top:0.8em;">A GPU-native, end-to-end differentiable structural dynamics solver built in JAX: geometrically exact beams and MITC shells, linear and nonlinear, static, modal and transient. Because the whole solver is differentiable, the same code supports forward simulation, inverse identification and design optimization, and it couples directly with <b>Diff-FlowFSI</b> for differentiable two-way FSI.</p>
+
+<p><b>Forward: beams and shells</b></p>
+<table style="width:100%; table-layout:fixed; border-collapse:collapse; text-align:center; font-size:0.85em;">
+  <tr>
+    <td style="border:1px solid #ddd; padding:0.5em; vertical-align:middle;"><video src="{{ js }}beam_03_frame_vibration.mp4" autoplay loop muted playsinline style="width:100%; height:180px; object-fit:contain;"></video></td>
+    <td style="border:1px solid #ddd; padding:0.5em; vertical-align:middle;"><video src="{{ js }}shell_11_cantilever_transient.mp4" autoplay loop muted playsinline style="width:100%; height:180px; object-fit:contain;"></video></td>
+    <td style="border:1px solid #ddd; padding:0.5em; vertical-align:middle;"><video src="{{ js }}shell_12_rollup.mp4" autoplay loop muted playsinline style="width:100%; height:180px; object-fit:contain;"></video></td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #ddd; padding:0.3em;">3D frame vibration (beam)</td>
+    <td style="border:1px solid #ddd; padding:0.3em;">Cantilever plate, transient (shell)</td>
+    <td style="border:1px solid #ddd; padding:0.3em;">Large-rotation roll-up (nonlinear shell)</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #ddd; padding:0.5em; vertical-align:middle;"><img src="{{ js }}shell_pressure_vessel.png" style="width:100%; height:180px; object-fit:contain;"></td>
+    <td style="border:1px solid #ddd; padding:0.5em; vertical-align:middle;"><img src="{{ js }}shell_cylinder_mode.png" style="width:100%; height:180px; object-fit:contain;"></td>
+    <td style="border:1px solid #ddd; padding:0.5em; vertical-align:middle;"><img src="{{ js }}shell_wing_pressure.png" style="width:100%; height:180px; object-fit:contain;"></td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #ddd; padding:0.3em;">Pressure vessel</td>
+    <td style="border:1px solid #ddd; padding:0.3em;">Vessel buckling</td>
+    <td style="border:1px solid #ddd; padding:0.3em;">Aeroelasticity of wing</td>
+  </tr>
+</table>
+
+<p style="margin-top:1em;"><b>Inverse: inferring the hidden state of a structure from sparse, noisy measurements</b></p>
+<p>From a few sensor readings, JAX-Structure infers unknown material properties and loads, for structural health monitoring and digital twins. Example: a plate's stiffness, Poisson's ratio and load are all recovered from just six sensors.</p>
+<div style="display:grid; grid-template-columns: 1fr 1.7fr; gap: 0.8em; align-items:center; text-align:center; font-size:0.85em;">
+  <figure style="margin:0;"><img src="{{ js }}plate_vibration_setup.png" style="width:100%;"><figcaption>Setup: clamped edge, step load, 6 sensors</figcaption></figure>
+  <figure style="margin:0;"><img src="{{ js }}plate_vibration_inverse.png" style="width:100%;"><figcaption>Convergence, misfit landscape, and recovered sensor responses</figcaption></figure>
+</div>
+
+<p style="margin-top:1em;"><b>Two-way coupled FSI with Diff-FlowFSI: flexible structures in turbulent flow</b></p>
+<p>The flow deforms the structure, and the structure's motion reshapes the flow, solved together in a <b>two-way coupled</b>, fully differentiable framework.</p>
+<table style="width:100%; table-layout:fixed; border-collapse:collapse; text-align:center; font-size:0.85em;">
+  <tr>
+    <td style="border:1px solid #ddd; padding:0.5em; vertical-align:middle;"><img src="{{ js }}ShellPlate.gif" style="width:100%; height:240px; object-fit:contain;"></td>
+    <td style="border:1px solid #ddd; padding:0.5em; vertical-align:middle;"><img src="{{ js }}Vertical_structure.gif" style="width:100%; height:240px; object-fit:contain;"></td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #ddd; padding:0.3em;">Flexible shell plate in turbulent flow (two-way FSI)</td>
+    <td style="border:1px solid #ddd; padding:0.3em;">Wall-mounted flexible vertical structure (two-way FSI)</td>
+  </tr>
+</table>
+
+</details>
+
 ### Thrust II: Learning Within Physics-Based Solvers
 
 <figure style="max-width:325px; margin: 1em auto; text-align: center;">
