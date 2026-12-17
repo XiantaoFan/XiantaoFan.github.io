@@ -56,9 +56,9 @@ A GPU-native differentiable platform for turbulence and FSI. **Diff-FlowFSI** is
     <td style="border:1px solid #ddd; padding:0.3em;">Large-rotation roll-up (nonlinear shell)</td>
   </tr>
   <tr>
-    <td style="border:1px solid #ddd; padding:0.5em; vertical-align:middle;"><img src="{{ js }}shell_pressure_vessel.png" style="width:100%; height:180px; object-fit:contain;"></td>
-    <td style="border:1px solid #ddd; padding:0.5em; vertical-align:middle;"><img src="{{ js }}shell_cylinder_mode.png" style="width:100%; height:180px; object-fit:contain;"></td>
-    <td style="border:1px solid #ddd; padding:0.5em; vertical-align:middle;"><img src="{{ js }}shell_wing_pressure.png" style="width:100%; height:180px; object-fit:contain;"></td>
+    <td style="border:1px solid #ddd; padding:0.5em; vertical-align:middle;"><video src="{{ js }}shell_08_ss_cylinder_modes.mp4" autoplay loop muted playsinline style="width:100%; height:180px; object-fit:contain;"></video></td>
+    <td style="border:1px solid #ddd; padding:0.5em; vertical-align:middle;"><video src="{{ js }}shell_14_vessel_collapse.mp4" autoplay loop muted playsinline style="width:100%; height:180px; object-fit:contain;"></video></td>
+    <td style="border:1px solid #ddd; padding:0.5em; vertical-align:middle;"><video src="{{ js }}shell_10_wing_transient.mp4" autoplay loop muted playsinline style="width:100%; height:180px; object-fit:contain;"></video></td>
   </tr>
   <tr>
     <td style="border:1px solid #ddd; padding:0.3em;">Pressure vessel</td>
